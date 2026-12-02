@@ -215,7 +215,7 @@ state-of-the-art methods on large 3D edits.`,
    *  Add `new: true` to an item to force the badge regardless of date.
    */
   news: [
-    { date: "Sep 2026", pub: "Thinking in Boxes: 3D Editing in Real Images Made Easy", text: "<strong>Thinking in Boxes: 3D Editing in Images Made Easy</strong> accepted at NeurIPS 2026!" },
+    { date: "Sep 2026", pub: "Thinking in Boxes: 3D Editing in Real Images Made Easy", text: "<strong>Thinking in Boxes: 3D Editing in Real Images Made Easy</strong> accepted at NeurIPS 2026!" },
     { date: "Jun 2026", pub: "Don't Settle at the Mode! Mitigating Diversity Collapse in Pretrained Flow Models via Feature Self-Guidance", text: "<strong>Don't Settle at the Mode! Mitigating Diversity Collapse in Pretrained Flow Models via Feature Self-Guidance</strong> accepted at ECCV 2026!" },
     { date: "Jul 2026", text: "Working as a Predoctoral Researcher at VAL, IISc." },
     { date: "Feb 2026", pub: "SeeThrough3D: Occlusion Aware 3D Control in Text-to-Image Generation", text: "<strong>SeeThrough3D: Occlusion Aware 3D Control in Text-to-Image Generation</strong> accepted at CVPR 2026!" },
