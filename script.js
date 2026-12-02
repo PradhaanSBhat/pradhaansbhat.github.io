@@ -26,8 +26,8 @@
        array is non-empty, and a nav link + rail dot appear automatically.
      • Add an icon:    add its Tabler outline path-d array to ICONS, then use
        ic("name"). (Grab paths from tabler-icons.io.)
-     • Tune behavior:  HOVER_DELAY (publication hover), the "New" badge window
-       in renderNews (isRecent(date, 30)), etc.
+     • Tune behavior:  the "New" badge window in renderNews (isRecent(date,
+       30)), etc.
    ========================================================================== */
 (function () {
   "use strict";
@@ -78,6 +78,9 @@
     "brand-github": ["M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5"],
     "brand-x": ["M4 4l11.733 16h4.267l-11.733 -16z", "M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"],
     "brand-linkedin": ["M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z", "M8 11l0 5", "M8 8l0 .01", "M12 16l0 -5", "M16 16v-3a2 2 0 0 0 -4 0"],
+    // Official arXiv logomark (Simple Icons), filled rather than stroked —
+    // see FILLED_ICONS below.
+    "brand-arxiv": ["M3.8423 0a1.0037 1.0037 0 0 0-.922.6078c-.1536.3687-.0438.6275.2938 1.1113l6.9185 8.3597-1.0223 1.1058a1.0393 1.0393 0 0 0 .003 1.4229l1.2292 1.3135-5.4391 6.4444c-.2803.299-.4538.823-.2971 1.1986a1.0253 1.0253 0 0 0 .9585.635.9133.9133 0 0 0 .6891-.3405l5.783-6.126 7.4902 8.0051a.8527.8527 0 0 0 .6835.2597.9575.9575 0 0 0 .8777-.6138c.1577-.377-.017-.7502-.306-1.1407l-7.0518-8.3418 1.0632-1.13a.9626.9626 0 0 0 .0089-1.3165L4.6336.4639s-.3733-.4535-.768-.463zm0 .272h.0166c.2179.0052.4874.2715.5644.3639l.005.006.0052.0055 10.169 10.9905a.6915.6915 0 0 1-.0072.945l-1.0666 1.133-1.4982-1.7724-8.5994-10.39c-.3286-.472-.352-.6183-.2592-.841a.7307.7307 0 0 1 .6704-.4401Zm14.341 1.5701a.877.877 0 0 0-.6554.2418l-5.6962 6.1584 1.6944 1.8319 5.3089-6.5138c.3251-.4335.479-.6603.3247-1.0292a1.1205 1.1205 0 0 0-.9763-.689zm-7.6557 12.2823 1.3186 1.4135-5.7864 6.1295a.6494.6494 0 0 1-.4959.26.7516.7516 0 0 1-.706-.4669c-.1119-.2682.0359-.6864.2442-.9083l.0051-.0055.0047-.0055z"],
     "mail": ["M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z", "M3 7l9 6l9 -6"],
     "world": ["M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0", "M3.6 9h16.8", "M3.6 15h16.8", "M11.5 3a17 17 0 0 0 0 18", "M12.5 3a17 17 0 0 1 0 18"],
     "external-link": ["M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6", "M11 13l9 -9", "M15 4h5v5"],
@@ -107,10 +110,18 @@
     "chevron-left": ["M15 6l-6 6l6 6"],
     "chevron-right": ["M9 6l6 6l-6 6"]
   };
+  // Most icons here are hand-drawn Tabler-style outlines (stroked). A few —
+  // where we want the actual brand mark rather than a stylized line
+  // interpretation — are official filled logo paths (e.g. Simple Icons) and
+  // need fill instead of stroke.
+  var FILLED_ICONS = { "brand-arxiv": 1 };
   function ic(name) {
     var key = String(name || "point").replace(/^ti-/, "");
     var d = ICONS[key] || ICONS.point;
     var paths = d.map(function (p) { return '<path d="' + p + '"></path>'; }).join("");
+    if (FILLED_ICONS[key]) {
+      return '<svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + paths + "</svg>";
+    }
     return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + "</svg>";
   }
 
@@ -120,7 +131,7 @@
     email: "mail", website: "world", default: "external-link"
   };
   var ACTION_ICONS = {
-    pdf: "file-text", arxiv: "article", code: "brand-github",
+    pdf: "file-text", arxiv: "brand-arxiv", code: "brand-github",
     project: "link", video: "player-play", demo: "player-play",
     slides: "presentation", poster: "photo"
   };
@@ -225,14 +236,28 @@
   }
 
   function renderNews(items, section) {
+    var pubs = DATA.publications || [];
     var rows = items.map(function (n) {
-      var txt = n.link ? n.text + ' <a href="' + esc(n.link) + '" target="_blank" rel="noopener">→</a>' : n.text;
       // `new: true` forces the badge regardless of date (handy if you don't
       // want to rely on date parsing at all); otherwise it's date-driven.
       var badge = (n.new === true || isRecent(n.date, 30)) ? '<span class="news-new">New</span> ' : "";
-      return '<div class="news-item">' +
+      // News items that name a publication (`n.pub` matches its title) open
+      // that paper's detail modal on click; items with a plain `n.link` open
+      // that URL instead; anything else stays non-interactive.
+      var pubIndex = n.pub ? pubs.findIndex(function (p) { return p.title === n.pub; }) : -1;
+      var kind = pubIndex > -1 ? "pub" : n.link ? "link" : null;
+      var attrs = "";
+      var hint = "";
+      if (kind === "pub") {
+        attrs = ' data-pub-i="' + pubIndex + '" tabindex="0" role="button" aria-label="Open details for ' + esc(n.pub) + '"';
+        hint = '<span class="news-item__hint" aria-hidden="true">' + ic("arrows-diagonal") + "</span>";
+      } else if (kind === "link") {
+        attrs = ' data-href="' + esc(n.link) + '" tabindex="0" role="link" aria-label="Open link for ' + esc(n.date) + ' update"';
+        hint = '<span class="news-item__hint" aria-hidden="true">' + ic("external-link") + "</span>";
+      }
+      return '<div class="news-item' + (kind ? " news-item--linked" : "") + '"' + attrs + ">" +
         '<span class="news-item__date">' + esc(n.date) + "</span>" +
-        '<p class="news-item__text">' + badge + txt + "</p></div>";
+        '<p class="news-item__text">' + badge + n.text + "</p>" + hint + "</div>";
     }).join("");
     section.innerHTML = sectionHead("01 — Updates", "News", "Recent happenings.") +
       '<div class="news-timeline reveal"><div class="news-track">' + rows + "</div></div>";
@@ -266,7 +291,7 @@
 
     wrapAlt(section,
       sectionHead("02 — Research", "Publications",
-        "A selection of my work — browse it as a list, a shelf, or a topic graph. Hover or click any paper for its abstract, links, and citation.") +
+        "A selection of my work — browse it as a list, a shelf, or a topic graph. Click any paper for its abstract, links, and citation.") +
       switcher +
       filtersHTML +   // shared: filters apply to all three views
       eqNote(items) +
@@ -416,6 +441,7 @@
       return '<g class="' + cls + '" data-id="' + esc(n.id) + '"' + urlAttr +
         ' tabindex="0" role="button" aria-label="' + esc(isMe ? n.label : "Highlight shared papers with " + n.label) +
         '" transform="translate(' + r1(n.x) + ',' + r1(n.y) + ')">' +
+        "<title>" + esc(n.label) + "</title>" +
         '<circle r="' + r + '"></circle>' +
         '<text class="glabel glabel--person' + (isMe ? " glabel--me" : "") + '" x="0" y="-' + (r + 6) + '">' + esc(n.label) + "</text></g>";
     }).join("");
@@ -436,8 +462,8 @@
     }).join("");
 
     return svg + reveals +
-      '<p class="graph__hint">Click a collaborator to see the papers they share with ' + esc(me) +
-      " · click their highlighted name again to visit their profile.</p>";
+      '<p class="graph__hint">Click a collaborator to see the papers we share. ' +
+      "Once selected, hover their name to see their website and click again to open it.</p>";
   }
 
   /* ---- Graph view: papers linked to topics, or to collaborators --------- */
@@ -459,7 +485,7 @@
       '<div class="graph__pane" data-graph="topic">' +
         renderGraphSVG(topicGraph, "topic", "Graph of papers linked to research topics") +
         topicLegend +
-        '<p class="graph__hint">Click a topic to highlight its papers · click a paper to open it.</p>' +
+        '<p class="graph__hint">Select a topic to highlight its papers. Click a paper to open it.</p>' +
       "</div>" +
       '<div class="graph__pane" data-graph="people" hidden>' +
         collaboratorGraphHTML(items, profile) +
@@ -495,13 +521,18 @@
     var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
     nodes.forEach(function (n) { minX = Math.min(minX, n.x); maxX = Math.max(maxX, n.x); minY = Math.min(minY, n.y); maxY = Math.max(maxY, n.y); });
     var sx = (W - 2 * pad) / (maxX - minX || 1), sy = (H - 2 * pad) / (maxY - minY || 1), s = Math.min(sx, sy);
-    nodes.forEach(function (n) { n.x = pad + (n.x - minX) * s; n.y = pad + (n.y - minY) * s; });
+    // Using the smaller of sx/sy (so nothing overflows) under-fills the other
+    // axis — without re-centering here the whole graph ends up pinned to the
+    // top-left of its viewBox instead of sitting in the middle.
+    var offX = pad + (W - 2 * pad - (maxX - minX) * s) / 2;
+    var offY = pad + (H - 2 * pad - (maxY - minY) * s) / 2;
+    nodes.forEach(function (n) { n.x = offX + (n.x - minX) * s; n.y = offY + (n.y - minY) * s; });
   }
 
   // Card teaser: just the image/GIF. (An earlier experiment had interactive
   // teaser widgets here — removed for now; may return as a different idea.)
   function teaserHTML(p) {
-    return '<img src="' + esc(p.teaser) + '" alt="" loading="lazy" style="width: 100%; height: 100%; object-fit: fill;">';
+    return '<img src="' + esc(p.teaser) + '" alt="" loading="lazy">';
   }
 
   function pubCardHTML(p, i) {
@@ -524,6 +555,7 @@
         '<div class="pub__badges">' + badges + "</div>" +
         '<h3 class="pub__title">' + esc(p.title) + "</h3>" +
         '<p class="pub__authors">' + authorsHTML(p.authors || [], p.me) + "</p>" +
+        (p.note ? '<p class="pub__note">' + esc(p.note) + "</p>" : "") +
         '<div class="pub__actions">' + actions + "</div>" +
       "</div></article>";
   }
@@ -581,7 +613,10 @@
     var p = DATA.profile || {};
     var brand = $("[data-brand]");
     if (brand) brand.textContent = p.name || "Portfolio";
-    if (p.name) document.title = p.name + " — Researcher";
+    // Keep the title keyword-rich for SEO (role, not just a generic
+    // "Researcher") — falls back to the static <title> already in index.html
+    // if no role is set.
+    if (p.name) document.title = p.name + (p.role ? " — " + p.role.split("·")[0].trim() : " — Researcher");
 
     var navLinks = $("#navLinks");
     var rail = el("nav", "rail");
@@ -608,7 +643,45 @@
     document.body.appendChild(rail);
 
     buildFooter(p);
+    injectStructuredData(p, DATA.publications || []);
     initInteractions();
+  }
+
+  // JSON-LD (schema.org), built from the same content.js data so it can't
+  // drift out of sync with what's on the page. Helps search engines show a
+  // richer result (knowledge-panel-style facts, sitelinks) — this is a
+  // best-effort substitute for Google Scholar's citation_* meta tags, which
+  // require one dedicated URL per paper; this site is a single page, so true
+  // Scholar indexing isn't possible without splitting publications onto their
+  // own pages.
+  function injectStructuredData(p, pubs) {
+    if (!p.name) return;
+    var sameAs = (p.links || []).filter(function (l) { return l.url && !/^mailto:/.test(l.url); }).map(function (l) { return l.url; });
+    var person = {
+      "@type": "Person",
+      name: p.name, jobTitle: p.role || undefined,
+      affiliation: p.affiliation ? { "@type": "Organization", name: p.affiliation } : undefined,
+      email: p.email ? "mailto:" + p.email : undefined,
+      url: "https://pradhaansbhat.github.io/",
+      sameAs: sameAs.length ? sameAs : undefined
+    };
+    var articles = pubs.map(function (pub) {
+      return {
+        "@type": "ScholarlyArticle",
+        headline: pub.title,
+        author: (pub.authors || []).map(function (a) { return { "@type": "Person", name: typeof a === "string" ? a : a.name }; }),
+        datePublished: pub.year ? String(pub.year) : undefined,
+        isPartOf: pub.venue ? { "@type": "Periodical", name: pub.venue } : undefined,
+        url: pub.links && (pub.links.project || pub.links.arxiv || pub.links.pdf) || undefined,
+        abstract: pub.abstract || undefined
+      };
+    });
+    var graph = [person].concat(articles);
+    var script = document.createElement("script");
+    script.type = "application/ld+json";
+    // JSON.stringify drops undefined keys automatically, keeping the output clean.
+    script.textContent = JSON.stringify({ "@context": "https://schema.org", "@graph": graph });
+    document.head.appendChild(script);
   }
 
   function buildFooter(p) {
@@ -668,7 +741,7 @@
       if (!h || !openPublication) return;
       var pubs = DATA.publications || [];
       for (var i = 0; i < pubs.length; i++) {
-        if (slugify(pubs[i].title) === h) { openPublication(i, false); return; }
+        if (slugify(pubs[i].title) === h) { openPublication(i); return; }
       }
     }
     fromHash();
@@ -721,6 +794,12 @@
           el.classList.remove("is-sel", "is-dim", "is-lit");
         });
         $$(".collab-reveal", pane).forEach(function (r) { r.hidden = true; });
+        // Reset any "click again to visit their website" tooltip back to a
+        // plain name — it should only show once the node is selected.
+        $$(".gnode--person[data-url] > title", pane).forEach(function (t) {
+          var node = t.parentElement;
+          t.textContent = node.getAttribute("aria-label").replace(/^Highlight shared papers with /, "");
+        });
       }
       // A collaborator node (not "Me") behaves like a two-step link: the
       // first click selects it (orange/underlined name + reveals the papers
@@ -753,6 +832,12 @@
         if (isCollaborator) {
           var reveal = $('.collab-reveal[data-key="' + id + '"]', pane);
           if (reveal) reveal.hidden = false;
+          // Now that it's selected, hovering the node shows a tooltip
+          // ("Click again to visit ...") instead of just their name.
+          if (node.dataset.url) {
+            var titleEl = node.querySelector("title");
+            if (titleEl) titleEl.textContent = "Click again to visit " + node.getAttribute("aria-label").replace(/^Highlight shared papers with /, "") + "’s website";
+          }
         }
       }
       $$(".gnode--topic, .gnode--person", pane).forEach(function (node) {
@@ -923,40 +1008,19 @@
 
   function initModal() {
     var modal = $("#modal");
-    var panel = $(".modal__panel", modal);
     var body = $("#modalBody");
     var lastFocus = null;
-    var openedByHover = false;
     var currentIndex = -1;
-    var hoverTimer = null, closeTimer = null;
-    var canHover = window.matchMedia && window.matchMedia("(hover: hover)").matches;
     $(".modal__close", modal).innerHTML = ic("x");
 
-    function scheduleClose() { clearTimeout(closeTimer); closeTimer = setTimeout(close, 450); }
-    function cancelClose() { clearTimeout(closeTimer); }
-    function hoverWatch(e) {
-      if (!openedByHover) return;
-      if (e.target.closest(".modal__panel")) cancelClose(); else scheduleClose();
-    }
-
-    function open(i, byHover, fromBook) {
+    function open(i, fromBook) {
       var p = (DATA.publications || [])[i];
       if (!p) return;
-      clearTimeout(hoverTimer);
-      $$(".pub.is-pending").forEach(function (c) { c.classList.remove("is-pending"); });
-      openedByHover = !!byHover;
       currentIndex = i;
-      if (!byHover) lastFocus = document.activeElement;
+      lastFocus = document.activeElement;
       // The "book swinging open" treatment is only used when opened from the
       // Shelf view; other views use the regular fade/scale lightbox.
       modal.classList.toggle("modal--book", !!fromBook);
-      // Force the browser to commit the modal--book style change (its rotated
-      // resting transform) BEFORE we add is-open below. Without this, the very
-      // first time modal--book is ever applied, the browser has no rendered
-      // "before" frame to animate from and the swing-open is skipped (every
-      // later open works because by then modal--book's rest state has already
-      // been painted once).
-      void modal.offsetWidth;
 
       var tok = hlToken(p.highlight);
       var badges = '<span class="badge badge--venue">' + esc(p.venue) + " " + esc(p.year) + "</span>";
@@ -981,6 +1045,7 @@
         '<div class="modal__badges">' + badges + "</div>" +
         '<h2 class="modal__title" id="modalTitle">' + esc(p.title) + "</h2>" +
         '<p class="modal__authors">' + authorsHTML(p.authors || [], p.me) + "</p>" +
+        (p.note ? '<p class="modal__note">' + esc(p.note) + "</p>" : "") +
         media +
         '<p class="modal__abstract-label">Abstract</p>' +
         '<p class="modal__abstract">' + escMd(p.abstract || "") + "</p>" +
@@ -995,20 +1060,23 @@
         }).catch(function () {});
       });
 
-      modal.classList.add("is-open");
       modal.setAttribute("aria-hidden", "false");
       document.body.style.overflow = "hidden";
-      cancelClose();
       // Deep-link: reflect the open paper in the URL (so it can be shared).
-      if (!byHover) { try { history.replaceState(null, "", "#" + slugify(p.title)); } catch (e) {} }
-      if (byHover) { document.addEventListener("mousemove", hoverWatch); }
-      else { $(".modal__close", modal).focus(); }
+      try { history.replaceState(null, "", "#" + slugify(p.title)); } catch (e) {}
+      $(".modal__close", modal).focus();
+      // Double rAF: guarantees the browser has actually PAINTED the modal's
+      // "before" state (esp. modal--book's rotated rest transform, the very
+      // first time it's ever applied) before we add is-open to transition
+      // from it. A single reflow (offsetWidth) isn't enough — that forces
+      // layout, not a paint, so the very first book-open could still skip
+      // straight to its end state with no visible animation.
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () { modal.classList.add("is-open"); });
+      });
     }
 
     function close() {
-      clearTimeout(closeTimer); clearTimeout(hoverTimer);
-      document.removeEventListener("mousemove", hoverWatch);
-      openedByHover = false;
       modal.classList.remove("is-open");
       modal.setAttribute("aria-hidden", "true");
       document.body.style.overflow = "";
@@ -1024,7 +1092,7 @@
       var n = (DATA.publications || []).length;
       if (!n) return;
       // Keep whatever lightbox "skin" is already showing (book-page or plain).
-      open(((currentIndex + delta) % n + n) % n, false, modal.classList.contains("modal--book"));
+      open(((currentIndex + delta) % n + n) % n, modal.classList.contains("modal--book"));
     }
     var prevBtn = $("[data-prev]", modal), nextBtn = $("[data-next]", modal);
     if (prevBtn) { prevBtn.innerHTML = ic("chevron-left") + "Previous"; prevBtn.addEventListener("click", function () { navTo(-1); }); }
@@ -1032,11 +1100,16 @@
 
     document.addEventListener("click", function (e) {
       var book = e.target.closest(".book");
-      if (book) { open(+book.dataset.i, false, true); return; }   // shelf → book-swing lightbox
+      if (book) { open(+book.dataset.i, true); return; }   // shelf → book-swing lightbox
       var node = e.target.closest(".gnode--paper, .collab-paper");
-      if (node) { open(+node.dataset.i, false); return; }
+      if (node) { open(+node.dataset.i); return; }
       var card = e.target.closest(".pub");
-      if (card && !e.target.closest("a") && !e.target.closest("button")) open(+card.dataset.i, false);
+      if (card && !e.target.closest("a") && !e.target.closest("button")) open(+card.dataset.i);
+      var newsItem = e.target.closest(".news-item--linked");
+      if (newsItem && !e.target.closest("a")) {
+        if (newsItem.dataset.pubI != null) open(+newsItem.dataset.pubI);
+        else if (newsItem.dataset.href) window.open(newsItem.dataset.href, "_blank", "noopener");
+      }
     });
     document.addEventListener("keydown", function (e) {
       if (modal.classList.contains("is-open")) {
@@ -1046,41 +1119,17 @@
       }
       if (e.key !== "Enter" && e.key !== " ") return;
       // graph paper nodes + list cards (spine is a real <button>, handled by click)
-      var hit = e.target.closest && e.target.closest(".gnode--paper, .pub");
+      var hit = e.target.closest && e.target.closest(".gnode--paper, .pub, .news-item--linked");
       if (!hit) return;
+      if (hit.classList.contains("news-item--linked")) {
+        e.preventDefault();
+        if (hit.dataset.pubI != null) open(+hit.dataset.pubI);
+        else if (hit.dataset.href) window.open(hit.dataset.href, "_blank", "noopener");
+        return;
+      }
       if (hit.classList.contains("pub") && (e.target.closest("a") || e.target.closest("button"))) return;
-      e.preventDefault(); open(+hit.dataset.i, false);
+      e.preventDefault(); open(+hit.dataset.i);
     });
-    // Hover-to-open the lightbox (desktop pointers only); auto-dismisses when
-    // the cursor leaves the panel. Click/keyboard still open it "stickily".
-    if (canHover) {
-      var HOVER_DELAY = 1000;
-      $$(".pub").forEach(function (card) {
-        // The countdown only runs while the cursor is on an EMPTY part of the
-        // card. Time spent over links/chips doesn't count (timer is paused), so
-        // the lightbox never steals a click you were about to make.
-        function start() {
-          if (hoverTimer) return;
-          hoverTimer = setTimeout(function () {
-            hoverTimer = null;
-            card.classList.remove("is-pending");
-            open(+card.dataset.i, true);
-          }, HOVER_DELAY);
-        }
-        function stop() { clearTimeout(hoverTimer); hoverTimer = null; }
-        card.addEventListener("mouseenter", function (e) {
-          card.classList.add("is-pending");
-          if (!e.target.closest("a, button")) start();
-        });
-        card.addEventListener("mousemove", function (e) {
-          if (e.target.closest("a, button")) stop(); else start();
-        });
-        card.addEventListener("mouseleave", function () {
-          stop();
-          card.classList.remove("is-pending");
-        });
-      });
-    }
     $$("[data-close]", modal).forEach(function (n) { n.addEventListener("click", close); });
   }
 

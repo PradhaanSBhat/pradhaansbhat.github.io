@@ -21,7 +21,7 @@ paper or a news item by editing one object.
   appear automatically.
 - **Crimson + paper** palette, **Libre Baskerville** display serif over a system
   sans, subtle paper-grain texture.
-- **Thoughtful interactions** — hover/click a paper for a lightbox (abstract,
+- **Thoughtful interactions** — click a paper for a lightbox (abstract,
   teaser GIF/video, links, one-click BibTeX), clickable research pills that jump
   to a topic, scroll reveal, "New" badges on recent news, back-to-top.
 - **Responsive** from phone to desktop, and **accessible** (keyboard support,
@@ -66,7 +66,8 @@ paper or a news item by editing one object.
   venue: "CVPR", year: 2026,
   topic: "Diversity",       // groups the paper in the graph + filters; match a research[].topic
   highlight: "Spotlight",   // "Oral" / "Best Paper" / null  → ring + badge
-  teaser: "assets/teaser-1.svg",  // a GIF works great here
+  note: "Work done during an internship at ...",  // optional, one line under authors
+  teaser: "assets/teaser-1.svg",  // a GIF works great here — export at 1280x720 (16:9); it's cropped to that ratio either way
   abstract: "…",
   links: { pdf: "...", arxiv: "...", code: "...", project: "...", video: "..." },
   bibtex: "@inproceedings{...}"
@@ -127,8 +128,7 @@ The file has a header comment documenting its structure. The common moves:
   and add `<section id="x" class="section"></section>` to `index.html`.
 - **Add an icon** — add its Tabler outline path data to the `ICONS` map and use
   `ic("name")`.
-- **Tune behavior** — `HOVER_DELAY` (how long you hover a paper before the
-  lightbox opens), the `isRecent(date, 30)` window for "New" badges, etc.
+- **Tune behavior** — the `isRecent(date, 30)` window for "New" badges, etc.
 
 ## Accessibility & performance notes
 
